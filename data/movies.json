@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "img": "../assets/images/movie1.jpg",
+    "title": "Inception",
+    "rating": 8.8,
+    "year": 2010,
+    "genre": "Sci-Fi"
+  },
+  {
+    "id": 2,
+    "img": "../assets/images/movie2.jpg",
+    "title": "The Dark Knight",
+    "rating": 9.0,
+    "year": 2008,
+    "genre": "Action"
+  },
+  {
+    "id": 3,
+    "img": "../assets/images/movie3.jpg",
+    "title": "Interstellar",
+    "rating": 8.7,
+    "year": 2014,
+    "genre": "Sci-Fi"
+  },
+  {
+    "id": 4,
+    "img": "../assets/images/movie4.jpg",
+    "title": "Pulp Fiction",
+    "rating": 8.9,
+    "year": 1994,
+    "genre": "Crime"
+  },
+  {
+    "id": 5,
+    "img": "../assets/images/movie5.jpg",
+    "title": "The Matrix",
+    "rating": 8.7,
+    "year": 1999,
+    "genre": "Sci-Fi"
+  },
+  {
+    "id": 6,
+    "img": "../assets/images/movie6.jpg",
+    "title": "Fight Club",
+    "rating": 8.8,
+    "year": 1999,
+    "genre": "Drama"
+  },
+  {
+    "id": 7,
+    "img": "../assets/images/movie7.jpg",
+    "title": "Forrest Gump",
+    "rating": 8.8,
+    "year": 1994,
+    "genre": "Drama"
+  },
+  {
+    "id": 8,
+    "img": "../assets/images/movie8.jpg",
+    "title": "The Shawshank Redemption",
+    "rating": 9.3,
+    "year": 1994,
+    "genre": "Drama"
+  },
+  {
+    "id": 9,
+    "img": "../assets/images/movie9.jpg",
+    "title": "Gladiator",
+    "rating": 8.5,
+    "year": 2000,
+    "genre": "Action"
+  },
+  {
+    "id": 10,
+    "img": "../assets/images/movie10.jpg",
+    "title": "The Godfather",
+    "rating": 9.2,
+    "year": 1972,
+    "genre": "Crime"
+  },
+  {
+    "id": 11,
+    "img": "../assets/images/movie3.jpg",
+    "title": "Oppenheimer",
+    "rating": 8.9,
+    "year": 2023,
+    "genre": "Biography"
+  },
+  {
+    "id": 12,
+    "img": "../assets/images/movie1.jpg",
+    "title": "Dune: Part Two",
+    "rating": 8.6,
+    "year": 2024,
+    "genre": "Sci-Fi"
+  },
+  {
+    "id": 13,
+    "img": "../assets/images/movie5.jpg",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "rating": 8.7,
+    "year": 2023,
+    "genre": "Animation"
+  },
+  {
+    "id": 14,
+    "img": "../assets/images/movie7.jpg",
+    "title": "The Prestige",
+    "rating": 8.5,
+    "year": 2006,
+    "genre": "Mystery"
+  },
+  {
+    "id": 15,
+    "img": "../assets/images/movie2.jpg",
+    "title": "Whiplash",
+    "rating": 8.5,
+    "year": 2014,
+    "genre": "Drama"
+  },
+  {
+    "id": 16,
+    "img": "../assets/images/movie9.jpg",
+    "title": "Parasite",
+    "rating": 8.5,
+    "year": 2019,
+    "genre": "Thriller"
+  },
+  {
+    "id": 17,
+    "img": "../assets/images/movie4.jpg",
+    "title": "Avengers: Endgame",
+    "rating": 8.4,
+    "year": 2019,
+    "genre": "Action"
+  },
+  {
+    "id": 18,
+    "img": "../assets/images/movie6.jpg",
+    "title": "Joker",
+    "rating": 8.4,
+    "year": 2019,
+    "genre": "Crime"
+  },
+  {
+    "id": 19,
+    "img": "../assets/images/movie10.jpg",
+    "title": "Coco",
+    "rating": 8.4,
+    "year": 2017,
+    "genre": "Animation"
+  },
+  {
+    "id": 20,
+    "img": "../assets/images/movie8.jpg",
+    "title": "Se7en",
+    "rating": 8.6,
+    "year": 1995,
+    "genre": "Crime"
+  }
+]

@@ -3,8 +3,336 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Movie Explorer</title>
+
+    <!-- Tailwind CSS -->
     <link rel="stylesheet" href="./css/output.css" />
   </head>
-  <body></body>
+
+  <body>
+    <!-- Header section -->
+    <header>
+      <nav
+        id="nav"
+        class="fixed z-50 w-full text-white px-6 py-3 border-b border-white/10 ease-in-out duration-300"
+      >
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+          <!-- Logo Section -->
+          <a href="#" class="flex items-center gap-3 group">
+            <div
+              class="bg-red-600 w-10 h-10 rounded-full flex items-center justify-center shadow-lg shadow-red-600/30"
+            >
+              <!-- Film Icon -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
+                />
+              </svg>
+            </div>
+            <span class="text-xl font-bold tracking-wide">
+              Movie<span class="text-red-600">Explorer</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation Links (Center) -->
+          <div
+            class="hidden md:flex items-center gap-1 bg-white/5 p-1.5 rounded-2xl border border-white/5"
+          >
+            <a
+              href="#"
+              class="bg-zinc-800/80 text-white px-5 py-2 rounded-xl text-sm font-medium transition-all"
+              >Home</a
+            >
+            <a
+              href="#"
+              class="text-zinc-400 hover:text-white px-5 py-2 rounded-xl text-sm font-medium transition-all"
+              >Movies</a
+            >
+            <a
+              href="#"
+              class="text-zinc-400 hover:text-white px-5 py-2 rounded-xl text-sm font-medium transition-all"
+              >Favorites</a
+            >
+            <a
+              href="#"
+              class="text-zinc-400 hover:text-white px-5 py-2 rounded-xl text-sm font-medium transition-all"
+              >About</a
+            >
+          </div>
+
+          <!-- Right Action Buttons -->
+          <div class="flex items-center gap-3">
+            <!-- Search Button -->
+            <button
+              class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 flex items-center justify-center text-zinc-300 hover:text-white transition-all hover:cursor-pointer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </button>
+
+            <!-- Mobile Menu Toggle Button (Visible only on mobile) -->
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 flex items-center justify-center text-zinc-300 hover:text-white transition-all hover:cursor-pointer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu Container (Ready for JS toggle) -->
+        <div
+          id="mobile-menu"
+          class="hidden md:hidden mt-4 pt-4 border-t border-white/10 flex flex-col gap-2"
+        >
+          <a
+            href="#"
+            class="bg-zinc-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium"
+            >Home</a
+          >
+          <a
+            href="#"
+            class="text-zinc-400 hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium"
+            >Movies</a
+          >
+          <a
+            href="#"
+            class="text-zinc-400 hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium"
+            >Favorites</a
+          >
+          <a
+            href="#"
+            class="text-zinc-400 hover:text-white px-4 py-2.5 rounded-xl text-sm font-medium"
+            >About</a
+          >
+        </div>
+      </nav>
+    </header>
+    <!-- Hero section -->
+    <section
+      class="relative w-full h-screen min-h-[85vh] bg-cover bg-center bg-no-repeat flex items-center bg-[url('../assets/images/heroBg.jpg')]"
+    >
+      <!-- Overlay (عشان يضمن وضوح الكلام فوق أي خلفية تحطها) -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"
+      ></div>
+
+      <!-- Content Container -->
+      <div class="relative max-w-7xl mx-auto px-6 py-12 w-full">
+        <div class="max-w-2xl flex flex-col gap-6">
+          <!-- Subtitle Badge -->
+          <div class="flex items-center gap-2">
+            <span class="w-1 h-5 bg-red-600 rounded-full inline-block"></span>
+            <span
+              class="text-red-600 uppercase tracking-widest text-xs sm:text-sm font-bold"
+            >
+              Featured Today
+            </span>
+          </div>
+
+          <!-- Main Title -->
+          <h1
+            class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-tight"
+          >
+            Dune: Part Two
+          </h1>
+
+          <!-- Meta Info (IMDb, Year, Genres) -->
+          <div
+            class="flex flex-wrap items-center gap-2.5 text-sm text-zinc-300"
+          >
+            <!-- Rating Badge -->
+            <div
+              class="bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 font-semibold px-3 py-1 rounded-full flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                />
+              </svg>
+              <span>8.6 IMDb</span>
+            </div>
+
+            <!-- Year -->
+            <span class="font-medium px-1">2024</span>
+            <span class="text-zinc-600">•</span>
+
+            <!-- Tags -->
+            <span
+              class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-zinc-300 text-xs font-medium border border-white/5"
+              >Sci-Fi</span
+            >
+            <span
+              class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-zinc-300 text-xs font-medium border border-white/5"
+              >Adventure</span
+            >
+            <span
+              class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-zinc-300 text-xs font-medium border border-white/5"
+              >Drama</span
+            >
+          </div>
+
+          <!-- Overview / Description -->
+          <p
+            class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl"
+          >
+            Paul Atreides unites with Chani and the Fremen while on a warpath of
+            revenge against the conspirators who destroyed his family.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- Watch Trailer Button -->
+            <a
+              href="#"
+              class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3.5 rounded-2xl flex items-center gap-3 shadow-lg shadow-red-600/30 hover:shadow-red-600/50 hover:scale-[1.02] transition-all"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                <path
+                  d="M6.3 2.841A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"
+                />
+              </svg>
+              <span>Watch Trailer</span>
+            </a>
+
+            <!-- Explore Movies Button -->
+            <a
+              href="#"
+              class="bg-zinc-800/80 hover:bg-zinc-700/80 text-white font-medium px-6 py-3.5 rounded-2xl border border-white/10 flex items-center gap-2.5 backdrop-blur-md hover:scale-[1.02] transition-all"
+            >
+              <svg
+                class="w-5 h-5 text-zinc-300"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="10" stroke-width="2" />
+                <polygon
+                  points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Explore Movies</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- JavaScript -->
+    <!-- Movies Section Container -->
+    <section class="w-full bg-[#0b0c10] py-12 px-6">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header (Title & View All Link) -->
+        <div class="flex items-end justify-between mb-8">
+          <!-- Title & Subtitle Group -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <!-- Red Accent Indicator -->
+              <span
+                class="w-1 h-3.5 bg-red-600 rounded-full inline-block"
+              ></span>
+              <span
+                class="text-red-600 uppercase tracking-widest text-xs font-bold"
+              >
+                Most Watched
+              </span>
+            </div>
+            <h2
+              class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+            >
+              Popular Movies
+            </h2>
+          </div>
+
+          <!-- View All Link -->
+          <a
+            href="#"
+            class="group flex items-center gap-1.5 text-zinc-400 hover:text-white text-sm font-medium transition-colors"
+          >
+            <span>View all</span>
+            <svg
+              class="w-4 h-4 transition-transform group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Cards Grid Container -->
+        <!-- Grid System: 1 column on mobile, 2 on small screens, 3 on desktop -->
+        <div
+          id="moviesContainer"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <!-- ==================== PLACE YOUR CARDS HERE ==================== -->
+
+          <!-- Card Placeholder 1 -->
+          <!-- حط كود الكارت الأول هنا -->
+
+          <!-- Card Placeholder 2 -->
+          <!-- حط كود الكارت الثاني هنا -->
+
+          <!-- Card Placeholder 3 -->
+          <!-- حط كود الكارت الثالث هنا -->
+
+          <!-- Card Placeholder 4 -->
+          <!-- حط كود الكارت الرابع هنا -->
+
+          <!-- Card Placeholder 5 -->
+          <!-- حط كود الكارت الخامس هنا -->
+
+          <!-- Card Placeholder 6 -->
+          <!-- حط كود الكارت السادس هنا -->
+
+          <!-- =============================================================== -->
+        </div>
+      </div>
+    </section>
+    <script src="./js/app.js"></script>
+    <script src="./js/home.js"></script>
+  </body>
 </html>
